@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제주 3박 4일 일정</title>
+<meta name="claude:search" content="제주도 3박 4일 커플 여행 일정표. 날짜별 시간표, 운전 구간, 주차 정보, 비 올 때 대안과 네이버 지도 링크를 한 페이지에 담았다. 초보 운전자를 위해 해안도로와 넓은 도로 위주로 짠 동선과 1월 날씨 정보가 있다. 여행 플래너, 여행 계획표.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1a21);--ink:light-dark(#10222b,#e6eef1);--mute:light-dark(#4d6470,#9db3bd);
+--sea:light-dark(#0d4a5c,#0f3a48);--sea2:light-dark(#e7f1f3,#112830);--tan:#f28c18;--cam:light-dark(#c4242f,#ff6b72);--line:light-dark(#d6e2e6,#23404b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Gowun Dodum","Noto Sans KR",sans-serif;line-height:1.1;margin:0;font-weight:400}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--sea);color:#f2f7f8}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.hero p{margin:.8em 0 0;color:#cfe1e6;max-width:34em}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px;margin-top:22px}
+.facts div{border-top:1px solid #3d7585;padding-top:8px}
+.facts b{display:block;font-size:18px;color:#fff}
+.facts span{font-size:14px;color:#bcd3da}
+.map svg{width:100%;height:auto;display:block}
+nav.scroll{display:flex;gap:8px;position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px);white-space:nowrap}
+nav.scroll a{flex:none;text-decoration:none;padding:10px 14px;border-radius:999px;background:var(--sea2);font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+nav.scroll a:focus-visible,a:focus-visible{outline:3px solid var(--tan);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media(max-width:900px){nav.scroll{position:static}}
+.day{border-bottom:1px solid var(--line)}
+.dhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:6px}
+.dhead h2{font-size:clamp(30px,4vw,42px)}
+.dhead .tag{font-size:15px;color:var(--mute)}
+.sum{color:var(--mute);margin:0 0 18px;max-width:60em}
+.drive{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.drive span{background:var(--sea2);border-radius:8px;padding:6px 10px;font-size:14px}
+.drive b{color:var(--tan)}
+ol.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.tl time{font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
+.tl h3{font-size:20px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.tl h3 a{font-family:"Noto Sans KR",sans-serif;font-size:14px;color:var(--sea);background:var(--sea2);padding:4px 10px;border-radius:999px;text-decoration:none;font-weight:500}
+:root[data-theme=dark] .tl h3 a{color:#9fd6e4}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tl h3 a{color:#9fd6e4}}
+.tl p{margin:4px 0 0}
+.tl .park{font-size:14px;color:var(--mute)}
+.tl .warn{font-size:14px;color:var(--cam)}
+.tl li.mv{padding:8px 0}
+.tl li.mv h3{font-size:15px;font-family:"Noto Sans KR",sans-serif;color:var(--mute)}
+.tl li.mv time{color:var(--mute);font-weight:500;font-size:15px}
+.k{display:inline-block;font-family:"Noto Sans KR",sans-serif;font-size:13px;padding:1px 8px;border-radius:6px;color:#fff;vertical-align:2px}
+.k.food{background:#b8571a}.k.cafe{background:#6a4b8a}.k.spot{background:#1d6d82}.k.exp{background:#c4242f}.k.base{background:#55656c}
+.alt{margin-top:18px;background:var(--sea2);border-radius:12px;padding:14px 16px}
+.alt h4{margin:0 0 4px;font-size:16px}
+.alt p{margin:2px 0;font-size:15px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(20px,3vw,40px)}
+.sec h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:14px}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--sea)}
+.bar i.w{background:var(--tan)}
+ul.chk{padding-left:1.2em;margin:0}
+ul.chk li{margin:6px 0}
+.small{font-size:14px;color:var(--mute)}
+.src a{word-break:break-all}
+footer{background:var(--sea);color:#cfe1e6;font-size:14px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:56px minmax(0,1fr);gap:10px}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="wrap">
+  <div>
+   <h1>제주 3박 4일<br>함덕에서 출발해 하루 한 방향씩</h1>
+   <p>숙소가 동북쪽 함덕이라 하루에 한 방향만 다녀오게 짰어요. 첫날은 동네, 둘째 날은 동쪽 성산, 셋째 날은 남쪽 서귀포, 마지막 날은 서쪽 애월을 들렀다가 공항으로 가요. 초보 운전에 맞춰 산간도로는 빼고, 해가 지는 17:40 전에 숙소로 돌아오도록 했어요. 저녁은 숙소(함덕해수욕장까지 걸어서 3~4분)에서 걸어가는 곳을 위주로 넣었어요.</p>
+   <div class="facts">
+    <div><b>1/5(화) 13:55</b><span>부산 출발 → 제주 약 14:55 도착</span></div>
+    <div><b>1/5 16:00 인수</b><span>레이 렌터카</span></div>
+    <div><b>1/8(금) 18:00 반납 목표</b><span>계약상 마감은 18:30</span></div>
+    <div><b>1/8 19:20 수속 마감</b><span>19:50 출발 → 부산</span></div>
+   </div>
+  </div>
+  <div class="map" aria-label="날짜별 이동 방향 개략도">
+   <svg viewBox="0 0 560 330" role="img">
+    <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a6578"/><stop offset="1" stop-color="#0d4a5c"/></linearGradient>
+    <linearGradient id="land" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f8f5a"/><stop offset="1" stop-color="#3f6e45"/></linearGradient></defs>
+    <rect width="560" height="330" rx="18" fill="url(#sea)"/>
+    <ellipse cx="282" cy="178" rx="232" ry="104" fill="#0a3a48" opacity=".5"/>
+    <ellipse cx="280" cy="170" rx="232" ry="104" fill="url(#land)"/>
+    <ellipse cx="270" cy="160" rx="120" ry="52" fill="#7aa06f" opacity=".55"/>
+    <path d="M250 160 l22 -26 l22 26 z" fill="#e8efe9" opacity=".9"/>
+    <text x="272" y="182" text-anchor="middle" font-size="13" fill="#e8efe9">한라산 (안 감)</text>
+    <g fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9">
+     <path d="M232 82 C290 70 340 70 372 82" stroke="#ffd29a"/>
+     <path d="M378 86 C430 100 480 130 500 158" stroke="#ffffff"/>
+     <path d="M372 92 C360 150 350 210 330 252" stroke="#ff8b91"/>
+     <path d="M372 86 C300 60 150 70 92 140" stroke="#f28c18"/>
+    </g>
+    <g font-family="Noto Sans KR, sans-serif" font-size="14" fill="#fff">
+     <circle cx="372" cy="84" r="8" fill="#f28c18" stroke="#fff" stroke-width="2"/><text x="384" y="70">함덕 숙소</text>
+     <circle cx="226" cy="84" r="6" fill="#fff"/><text x="168" y="70">제주공항</text>
+     <circle cx="502" cy="160" r="6" fill="#fff"/><text x="470" y="186">성산 · 2일차</text>
+     <circle cx="330" cy="254" r="6" fill="#fff"/><text x="300" y="282">남원·서귀포 · 3일차</text>
+     <circle cx="92" cy="142" r="6" fill="#fff"/><text x="44" y="170">협재·애월 · 4일차</text>
+    </g>
+    <text x="16" y="316" font-size="12" fill="#cfe1e6" font-family="Noto Sans KR, sans-serif">위치는 대략적인 개략도이고, 실제 경로는 네이버 지도로 확인하세요</text>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="섹션">
+ <a href="#d1">1일 함덕</a><a href="#d2">2일 성산</a><a href="#d3">3일 서귀포</a><a href="#d4">4일 애월→공항</a><a href="#weather">날씨</a><a href="#drive">운전 안전</a><a href="#check">체크리스트</a>
+</nav>
+
+<main id="days"></main>
+
+<section class="band sec" id="weather">
+ <div class="wrap grid2">
+  <div>
+   <h2>1월 제주는 평균 6~7℃지만 바람 때문에 더 춥게 느껴져요</h2>
+   <p>정확한 날씨 예보는 출발 일주일 전쯤 나와요. 아래는 기상청 평년값(1991~2020)이에요. 제주시가 서귀포보다 바람이 거의 두 배 세고 비 오는 날도 더 많아요.</p>
+   <div class="bars" id="wbars"></div>
+   <p class="small">평년값 출처: jeju.com이 옮겨 적은 기상청 값이라 원자료와 직접 대조하지는 못했어요. 눈 온 날 수 7.2일(제주)과 3.8일(서귀포)도 출처를 확인하지 못했어요.</p>
+  </div>
+  <div>
+   <h2>옷차림과 해 지는 시간</h2>
+   <ul class="chk">
+    <li><b>일출 약 07:39, 일몰 약 17:40</b>이에요. 천문 공식으로 계산해서 몇 분 차이가 날 수 있어요. 그래서 운전은 17:30 전에 끝내도록 짰어요.</li>
+    <li>패딩이나 두꺼운 외투에 목도리를 챙기세요. 해안에서는 바람 때문에 체감온도가 0℃ 가까이 내려가요.</li>
+    <li>오름과 해안을 걷기 좋은 운동화를 신으세요. 한라산은 안 가니까 아이젠은 필요 없어요.</li>
+    <li>작은 우산이나 방수 겉옷을 챙기세요. 1월 제주시는 한 달에 12일 정도 비나 눈이 와요.</li>
+    <li>출발 3일 전부터 기상청 단기예보에서 <b>강풍·대설 특보</b>가 있는지 확인하세요.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band sec" id="drive" style="background:var(--sea2)">
+ <div class="wrap grid2">
+  <div>
+   <h2>눈이 오면 산간도로를 빼고 해안 쪽 일주도로로 다녀요</h2>
+   <ul class="chk">
+    <li><b>절대 안 가는 길:</b> 1100도로, 5·16도로, 비자림로, 산록도로. 눈이 오면 자주 통제되는 길이에요(보도에 따르면 2026년 1월 2일과 2월 8일에도 통제).</li>
+    <li><b>번영로·남조로:</b> 3일차 서귀포를 오갈 때 내비가 이 길로 안내할 거예요. 5·16도로보다는 낫지만 중산간을 지나는 길이라, 큰 눈이 오면 체인 같은 월동장구를 단 차만 다닐 수 있어요. 그날 눈이 오면 해안 쪽 일주동로(1132번)로 바꾸세요. 시간은 30~40분 더 걸려요.</li>
+    <li><b>해안도로와 일주도로 구분:</b> 해안도로(바다 바로 옆 좁은 길)는 경치 구간만 짧게 달리고, 이동은 일주도로(넓은 간선도로)로 하세요.</li>
+    <li><b>내비:</b> 네이버 지도에서 '큰길 우선'이나 '무료도로'처럼 쉬운 경로 옵션을 고르세요. 좁은 마을 골목으로 안내하면 큰길로 돌아가도 괜찮아요.</li>
+    <li><b>레이:</b> 차체가 높고 가벼워서 해안 강풍에 핸들이 밀릴 수 있어요. 바람이 세면 속도를 낮추고 핸들을 두 손으로 잡으세요.</li>
+   </ul>
+  </div>
+  <div>
+   <h2>출발 전에 볼 실시간 도로 정보</h2>
+   <ul class="chk src">
+    <li>제주경찰청 교통통제 (가장 먼저 확인): <a href="https://jjpolice.go.kr/jjpolice/notice/traffic.htm">jjpolice.go.kr</a></li>
+    <li>제주교통정보센터 도로 CCTV: <a href="https://www.jejuits.go.kr/">jejuits.go.kr</a></li>
+    <li>네이버 지도 실시간 교통: 앱에서 '교통' 레이어를 켜세요</li>
+   </ul>
+   <h2 style="margin-top:24px">주차가 쉬운 순서</h2>
+   <ul class="chk">
+    <li><b>넓고 무료:</b> 성산일출봉, 휴애리, 협재(5~10월만 유료), 이호테우, 아르떼뮤지엄</li>
+    <li><b>유료지만 무난:</b> 섭지코지 (30분 1,000원, 하루 최대 3,000원)</li>
+    <li><b>좁거나 붐빔:</b> 월정리(일찍 가기), 서우봉 입구(야영장 옆 주차장 이용), 애월 한담 공영주차장(입구가 좁아서 카페 주차장 추천)</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band sec" id="check">
+ <div class="wrap grid2">
+  <div>
+   <h2>떠나기 전에 직접 확인할 것</h2>
+   <ul class="chk">
+    <li>숙소 체크인·체크아웃 시간 (이 일정은 체크인 17:00, 체크아웃 10:00 출발로 짰어요)</li>
+    <li>렌터카 업체 차고지 위치, 셔틀 타는 곳, 일찍 받을 수 있는지, 반납할 때 기름을 얼마나 채워야 하는지</li>
+    <li>휴애리 감귤따기를 1월 초에도 하는지 064-732-2114로 전화 확인 (접수 마감 16:00)</li>
+    <li>휴애리 동백축제 기간 (2026-27 시즌 공식 기간은 확인 못 했어요)</li>
+    <li>식당 휴무: 출발 전 주에 네이버 지도에서 다시 확인 (임시 휴무가 잦아요)</li>
+    <li>숙성도처럼 기다림이 긴 식당은 원격 줄서기가 되는지 확인</li>
+   </ul>
+  </div>
+  <div>
+   <h2>이 페이지가 확인 못 한 것</h2>
+   <ul class="chk">
+    <li>3일차 함덕→남원 경로(번영로·남조로)와 소요 시간은 확인 못 했어요. 출발 전날 네이버 지도로 경로를 미리 보고, 5·16도로로 안내하면 경유지를 넣어 피하세요.</li>
+    <li>구간별 운전 시간은 공항 기준 자료와 거리로 어림했어요. '약'이라고 쓴 값은 네이버 지도에서 다시 보세요.</li>
+    <li>함덕·조천에서 방어회를 하는 가게는 찾지 못했어요. 방어는 모슬포가 유명한데 동선에서 멀어서, 함덕 횟집 검색 링크만 넣어뒀어요.</li>
+    <li>쇠소깍의 겨울 운영 종료 시간이 15시인지 17시인지 출처마다 달라요. 그래서 13시 전후로 넣었어요.</li>
+    <li>위미 동백군락지는 1월 초엔 덜 피었을 수 있고, 정비 중이면 밖에서만 볼 수 있어요.</li>
+    <li>장소와 식당 정보는 2026년 12월 기준 웹 자료에서 모은 거예요.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">지도 버튼을 누르면 네이버 지도에서 그 장소를 검색해요. 검색 결과에서 맞는 곳을 골라 길찾기를 누르면 돼요.</div></footer>
+
+<script>
+{
+const nm=q=>'https://map.naver.com/p/search/'+encodeURIComponent(q);
+const K={food:'식사',cafe:'카페',spot:'구경',exp:'체험',base:'일정'};
+const days=[
+{id:'d1',t:'1일차 · 1/5 화',h:'도착하고 함덕에서 천천히',s:'첫날은 운전에 익숙해지는 날이에요. 공항에서 숙소까지 한 번만 운전하고, 해 질 녘 산책과 저녁은 함덕 동네에서 해요. 첫날부터 밤길 운전은 하지 않아요.',
+drive:[['총 운전','약 45분'],['구간','공항 → 함덕 1회']],
+it:[
+['14:55','제주공항 도착','base','제주국제공항','짐을 찾고 렌터카 셔틀 타는 곳으로 가요. 업체마다 차고지가 달라서 셔틀로 3~15분 걸려요. 16:00 전에 받을 수 있는지 업체에 미리 물어보세요.'],
+['16:00','레이 인수','base','','출발 전에 차 외관 사진을 찍고, 내비에 숙소를 입력하고, 미러와 시트를 맞추세요.'],
+['','공항 → 함덕 (일주동로, 약 40~45분)','mv','',''],
+['17:00','에벤에셀 제주 함덕호텔 체크인','base','에벤에셀 제주 함덕호텔','주소는 조천읍 조함해안로 504예요. 짐을 풀고 차는 숙소에 세워두세요. 함덕해수욕장까지 걸어서 3~4분이라, 여기서부터는 걸어서 다녀요.','셔틀이 늦거나 차 점검이 길어지면 서우봉 대신 해변만 걸어도 충분해요.'],
+['17:15','함덕해수욕장 · 서우봉 해 질 녘 산책','spot','서우봉','숙소에서 걸어서 해변과 서우봉 산책로를 걸어요. 일몰은 약 17:40이에요.'],
+['18:20','저녁: 함덕 흑돼지','food','화로위 함덕','화로위: 12:00~24:00, 매일 영업, 공영주차장 바로 옆. 숙소에서 해변 쪽으로 걸어가면 돼요.'],
+['20:00','야간 카페 델문도','cafe','델문도 함덕','함덕 해변 바로 앞이고 06:00~24:00 매일 영업해요. 밤바다 보면서 디저트 먹기 좋아요.']
+],
+alt:['비 오면','함덕 일정이 짧아서 그대로 가도 돼요. 산책 대신 숙소 근처 카페(오드랑 함덕, 매일 영업)에서 쉬세요.']},
+{id:'d2',t:'2일차 · 1/6 수',h:'성산일출봉, 섭지코지, 세화·월정 바다',s:'동쪽 해안을 따라 내려갔다가 해안을 따라 돌아와요. 성산 쪽은 길이 평탄하고 주차장이 넓어서 초보 운전도 편해요. 17시 전에 함덕으로 돌아와요.',
+drive:[['총 운전','약 2시간'],['가장 긴 구간','함덕 → 성산 약 45~50분']],
+it:[
+['08:30','숙소 출발','base','',''],
+['','함덕 → 성산일출봉 (일주동로, 약 45~50분)','mv','',''],
+['09:20','성산일출봉','spot','성산일출봉','정상까지 왕복 약 1시간이에요. 11~2월은 06:00~18:00 운영(매표 마감 17:00)이고, 어른 5,000원이에요. 매월 첫째 월요일에 쉬는데, 이번 달 휴무는 1/4라 이 일정과 겹치지 않아요.','주차는 넓고 무료예요.'],
+['10:45','광치기해변','spot','광치기해변','성산일출봉이 정면으로 보이는 검은 바위 해변이에요. 사진 찍기 좋아요.','맞은편 도로변 주차장을 써요. 자리가 없으면 성산일출봉 주차장에 대고 걸어가세요(거리는 확인 못 했어요).'],
+['11:30','점심: 성산 갈치조림·고등어','food','맛나식당 성산','맛나식당: 갈치조림 1인 14,000원, 2인분부터. 웨이팅이 많고 점심 장사만 한다는 후기가 있어요. 휴무는 확인 못 했으니 064-782-4771로 물어보세요. 대안은 성산 고등어쌈밥 김치찜(08:00~21:00, 주차 가능)이에요.','앞 공영주차장 무료'],
+['','성산 → 섭지코지 (약 15분)','mv','',''],
+['13:00','섭지코지','spot','섭지코지','해안 절벽을 따라 1시간쯤 걸어요. 입장 무료, 연중무휴예요.','유료 주차예요. 30분 1,000원, 이후 15분마다 500원, 하루 최대 3,000원이에요.'],
+['','섭지코지 → 세화 (해안 쪽 일주동로, 약 30분)','mv','',''],
+['14:40','제주해녀박물관 또는 세화해변','spot','제주해녀박물관','해녀박물관은 09:00~18:00(입장 17:30까지), 월요일 휴관이고 수요일은 열어요. 어른 약 1,100원이에요. 날이 좋으면 바로 앞 세화해변을 걸어도 좋아요.'],
+['15:40','월정리 바다뷰 카페','cafe','월정리해변 카페','월정리 해변 앞에 카페가 모여 있어요. 카페한라산은 연중무휴인데 전용 주차장이 없어요(2025년 정보).','해변 앞 무료 주차장이 작아요. 자리가 없으면 한 바퀴 돌거나 다음 카페로 가세요.'],
+['','월정리 → 함덕 (약 20분), 17:00 전 도착 후 숙소에 주차','mv','',''],
+['17:15','저녁: 숙성도 함덕점 (걸어서)','food','숙성도 함덕점','720일 숙성 삼겹·목살 1인분 23,000원, 12:00~22:00 매일 영업. 17시부터 줄이 길어지니 숙소에 차를 대자마자 바로 가세요. 원격 줄서기가 되면 월정리에서 미리 등록하세요. 저녁엔 테이블당 2시간 제한이 있어요.','함덕 해변 쪽이라 숙소에서 걸어가요. 밤 운전은 없어요.']
+],
+alt:['비 오면','섭지코지 대신 빛의 벙커(성산)에 가세요. 10:00~18:20(입장 17:30까지)이고, 「반 고흐, 별이 빛나는 밤」 전시가 2027-03-07까지예요. 해녀박물관도 실내예요.']},
+{id:'d3',t:'3일차 · 1/7 목',h:'감귤 따기, 동백꽃, 서귀포 바다',s:'1월에 가장 제주다운 체험을 하는 날이에요. 날이 맑으면 내비가 안내하는 번영로·남조로 쪽으로 넘어가되 5·16도로는 피하고, 눈이 오거나 얼 것 같으면 해안 쪽 일주동로로 돌아가세요. 어두워지기 전에 넘어오도록 15:30에 출발해요.',
+drive:[['총 운전','약 2시간 40분'],['가장 긴 구간','서귀포 → 함덕 약 1시간 10분']],
+it:[
+['08:40','숙소 출발','base','',''],
+['','함덕 → 위미 (번영로·남조로, 약 1시간 · 눈 오면 일주동로로 약 1시간 30분, 모두 어림값)','mv','',''],
+['09:40','위미 동백군락지','spot','위미동백나무군락','100년 넘은 동백 돌담길이에요. 절정은 1월 중순~2월 초라서 1월 7일엔 덜 피었을 수 있어요. 아침이라 한적해요.','마을 입구 공영주차장에서 걸어서 2분이에요. 골목이 좁으니 차로 들어가지 마세요.'],
+['','위미 → 휴애리 (약 10분)','mv','',''],
+['10:20','휴애리 자연생활공원 · 감귤 따기와 동백','exp','휴애리 자연생활공원','10~2월은 09:00~18:00 운영, 연중무휴, 성인 13,000원이에요. 감귤 따기는 1인 8,000원이고 10~1월에 운영하지만, 귤 상태에 따라 바뀌어서 전화(064-732-2114)로 확인해야 해요. 동백축제 기간은 출처마다 달라요.','넓은 무료 주차장'],
+['','휴애리 → 쇠소깍 (약 15분)','mv','',''],
+['12:30','쇠소깍','spot','쇠소깍','민물과 바닷물이 만나는 계곡이에요. 겨울철 운영 종료가 15시인지 17시인지 출처마다 달라서 점심 전에 넣었어요.','1주차장은 유료, 2·3주차장은 무료예요.'],
+['13:30','점심: 서귀포 고기국수 또는 갈치국','food','국수바다 본점','국수바다 본점: 고기국수 9,000원, 08:00~21:00, 주차 약 50대. 12월엔 수요일에 쉰 적이 있어요. 대안은 네거리식당(갈치국, 07:00~21:40, 근처 무료 주차)이에요.'],
+['14:30','서귀포매일올레시장 간식 (선택)','food','서귀포매일올레시장','동절기 07:00~20:00, 연중무휴예요. 귤과 오메기떡을 사 오세요.','공영주차장이 붐비면 그냥 건너뛰세요. 시장 주변 골목 운전은 초보에겐 어려워요.'],
+['15:30','함덕으로 출발','base','',''],
+['','서귀포 → 함덕 (번영로, 약 1시간 10분, 어림값)','mv','',''],
+['17:00','저녁: 곱들락 흑돼지 (또는 방어회)','food','곱들락 함덕','흑돼지 2인 60,000원. 화요일에만 쉬어서 목요일인 이날은 열어요. 15~17시 쉬는 시간이 끝나는 17:00에 맞춰 바로 들어가요. 1월 제철인 방어가 먹고 싶다면 함덕 횟집을 검색해 보세요(가게는 확인 못 했어요).','매장 뒤 무료 주차장이 넓어요. 숙소에서 멀면 돌아오는 길에 차로 바로 들르고, 밤엔 함덕 안에서 5분 정도만 운전해요. 걸어서 가고 싶으면 해변 앞 화로위로 바꾸세요.']
+],
+alt:['비나 눈이 오면','번영로는 월동장구 차량만 다닐 수 있을 수 있어요. 그날은 서귀포를 빼고 저지대인 서쪽 코스(4일차의 협재·애월·아르떼뮤지엄)를 하루 당겨서 여유 있게 도세요. 4일차는 함덕 카페와 공항 근처로 짧게 하면 돼요. 비만 오는 날이면 감귤 따기 운영 여부를 전화로 확인하세요.']},
+{id:'d4',t:'4일차 · 1/8 금',h:'협재 바다, 애월 카페, 공항으로',s:'체크아웃하고 넓은 애조로로 서쪽 협재까지 간 뒤, 공항 방향으로 돌아오며 들러요. 기름을 넣고 18:00에 반납하면 수속 마감까지 1시간 넘게 남아요.',
+drive:[['총 운전','약 2시간'],['반납','18:00 목표']],
+it:[
+['10:00','체크아웃 · 출발','base','','체크아웃 시간을 미리 확인하세요.'],
+['','함덕 → 협재 (애조로, 약 1시간 10분)','mv','',''],
+['11:15','협재 · 금능 해변','spot','협재해수욕장','비양도가 보이는 맑은 바다예요. 1월엔 공영주차장이 무료예요.'],
+['12:15','점심: 고기국수 또는 보말칼국수','food','협재신국수','협재신국수: 고기국수, 연중무휴, 주차 가능(2025년 정보). 한림칼국수 본점은 보말칼국수로 수요일만 쉬어서 금요일엔 열어요(08:00~19:30).'],
+['','협재 → 애월 한담 (약 20분)','mv','',''],
+['13:40','애월 해지개 카페 · 한담해안산책로','cafe','해지개 애월','한담해변 바로 앞 바다뷰 카페예요. 09:00~21:00 매일 영업하고, 무료 주차장이 두 곳 있어요. 카페에 주차하고 산책로를 왕복 30~40분 걸으며 넉넉히 쉬어요.','한담 공영주차장은 입구가 좁아서 카페 주차장이 편해요.'],
+['','애월 → 이호테우 (약 25분, 어림값)','mv','',''],
+['16:00','이호테우해변 말 등대','spot','이호테우해변','빨간색·하얀색 말 모양 등대가 있는 공항 근처 마지막 해변이에요.','무료 공영주차장'],
+['17:00','이른 저녁: 공항 근처','food','고집돌우럭 공항점','고집돌우럭 공항점: 디너 세트 38,000원, 15~17시 쉬는 시간이 끝나는 17:00에 들어가요. 앞에 주차 8대, 지하 공영주차장. 휴무는 확인 못 했어요.'],
+['17:45','주유 → 렌터카 반납','base','제주공항 근처 주유소','반납 기준(기름을 얼마나 채울지)대로 넣고, 18:00쯤 차고지에 도착하세요. 셔틀이 공항 3층 출국장 앞에 내려줘요.'],
+['18:30','공항 도착 · 수속','base','제주국제공항','수속 마감은 19:20이고, 19:50에 부산으로 출발해요.']
+],
+alt:['비 오면','협재 산책을 줄이고 애월의 아르떼뮤지엄(미디어아트, 10:00~20:00, 연중무휴, 성인 18,000원, 무료 주차)을 13:40~15:00에 넣으세요. 관람 1시간 정도면 이호테우·저녁 시간이 그대로 맞아요. 국립제주박물관은 금요일에 열고 무료지만, 제주 시내 운전이 필요해요.']}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('days').innerHTML=days.map(d=>`
+<section class="band day" id="${d.id}"><div class="wrap">
+ <div class="dhead"><h2>${esc(d.h)}</h2><span class="tag">${esc(d.t)}</span></div>
+ <p class="sum">${esc(d.s)}</p>
+ <div class="drive">${d.drive.map(x=>`<span>${esc(x[0])} <b>${esc(x[1])}</b></span>`).join('')}</div>
+ <ol class="tl">${d.it.map(([t,n,k,q,desc,park])=>k==='mv'
+  ?`<li class="mv"><time>${esc(t||'→')}</time><h3>${esc(n)}</h3></li>`
+  :`<li><time>${esc(t)}</time><div><h3><span class="k ${k}">${K[k]}</span>${esc(n)}${q?`<a href="${nm(q)}" target="_blank" rel="noopener">네이버 지도</a>`:''}</h3>${desc?`<p>${esc(desc)}</p>`:''}${park?`<p class="park">주차·운전: ${esc(park)}</p>`:''}</div></li>`).join('')}</ol>
+ <div class="alt"><h4>${esc(d.alt[0])}</h4><p>${esc(d.alt[1])}</p></div>
+</div></section>`).join('');
+const w=[['제주시 최고','8.6℃',8.6,0],['제주시 최저','3.7℃',3.7,0],['서귀포 최고','10.8℃',10.8,0],['서귀포 최저','4.1℃',4.1,0],['제주시 바람','4.1m/s',4.1,1],['서귀포 바람','2.4m/s',2.4,1],['제주시 강수일','12.2일',12.2,2],['서귀포 강수일','9.8일',9.8,2]];
+const mx=[12,6,15];
+document.getElementById('wbars').innerHTML=w.map(([l,v,n,g])=>`<div class="bar"><span>${l}</span><i class="${g===1?'w':''}" style="width:${Math.round(n/mx[g]*100)}%"></i><b>${v}</b></div>`).join('');
+}
+</script>
+</body>
+</html>
