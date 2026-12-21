@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0a1418);--ink:light-dark(#13232a,#e7eef0);--mute:light-dark(#566a73,#9fb2ba);--line:light-dark(#dfe7ea,#1f333b);
@@ -131,6 +133,22 @@ ul.ls li{margin:7px 0}
 .book div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;background:var(--soft);border-radius:14px;padding:12px 14px}
 .book .d{font-family:"Do Hyeon",sans-serif;font-size:22px;color:var(--cam);line-height:1.1;min-width:3.2em}
 .book p{margin:2px 0 0;font-size:14.5px;color:var(--mute)}
+.mapsec{background:#0c3b46;color:#e3eef0;padding-block:6px 30px}
+.mapsec h2{font-size:clamp(28px,4vw,40px);color:#fff;margin:6px 0 10px}
+.mf{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.mf button{font:700 15px "Noto Sans KR",sans-serif;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--c,#fff);background:transparent;color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.mf button i{width:12px;height:12px;border-radius:50%;background:var(--c,#fff)}
+.mf button[aria-pressed=true]{background:var(--c,#fff);color:#fff}
+.mf button.all[aria-pressed=true]{color:#0c3b46}
+#map{height:min(62vh,560px);border-radius:18px;overflow:hidden;background:#cfe0e4}
+.mapnote{font-size:13.5px;color:#b9d0d6;margin:10px 0 0}
+.pin{width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;font:700 14px/26px "Noto Sans KR",sans-serif;text-align:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.pin.ap{border-style:dashed}
+.pin.hotel{background:#13232a;border-color:var(--tan);color:var(--tan);font-size:13px}
+.leaflet-popup-content{font:15px/1.5 "Noto Sans KR",sans-serif;margin:12px 14px}
+.leaflet-popup-content b{display:block;font-size:16px}
+.leaflet-popup-content .map{margin-top:8px;color:#fff}
+.tomap{font:700 14px "Noto Sans KR",sans-serif;color:#fff;background:rgba(0,0,0,.22);border:0;border-radius:10px;padding:6px 12px;min-height:36px;cursor:pointer}
 footer{background:#0c3b46;color:#cfe0e4;padding-block:28px;font-size:14px}
 footer a{color:#fff}
 @media(max-width:560px){.tl::before{left:52px}.tl li{grid-template-columns:44px minmax(0,1fr);gap:18px}.tl li::after{left:47px}.tl li.mv::after{left:49px}.tl time{font-size:14.5px}.tl h3{font-size:20px}}
@@ -185,6 +203,13 @@ footer a{color:#fff}
 <div class="keys"><div class="in">
  <span>부산 출발 <b>1/5 13:55</b></span><span>쏘카 인수 <b>1/5 15:30</b></span><span>반납 <b>1/8 18:40~18:50</b> (계약 마감 19:00)</span><span>제주 출발 <b>1/8 19:50</b> (수속 마감 19:20)</span><span>숙소 <b>에벤에셀 제주 함덕호텔</b></span>
 </div></div>
+
+<section class="mapsec" id="mapw"><div class="in">
+ <h2>들르는 곳 지도</h2>
+ <div class="mf" id="mf" role="group" aria-label="지도에 표시할 날짜"></div>
+ <div id="map" aria-label="일정 지도"></div>
+ <p class="mapnote">번호는 그날 들르는 순서예요. 선은 순서대로 이은 직선이라 실제 도로와는 달라요. 점선 테두리 핀은 대략적인 위치예요. 핀을 누르면 네이버 지도로 넘어갈 수 있어요.</p>
+</div></section>
 
 <main id="days"></main>
 
@@ -249,7 +274,7 @@ footer a{color:#fff}
 <footer><div class="in">초록색 <b>지도</b> 버튼을 누르면 네이버 지도에서 그 장소를 검색해요. 결과에서 맞는 곳을 고르고 길찾기를 누르면 돼요.</div></footer>
 
 <nav class="bar" id="bar" aria-label="날짜">
- <a href="#d1"><b>1/5</b>함덕</a><a href="#d2"><b>1/6</b>서귀포</a><a href="#d3"><b>1/7</b>성산</a><a href="#d4"><b>1/8</b>애월</a><a href="#wx"><b>날씨</b>예약</a>
+ <a href="#mapw"><b>지도</b>전체</a><a href="#d1"><b>1/5</b>함덕</a><a href="#d2"><b>1/6</b>서귀포</a><a href="#d3"><b>1/7</b>성산</a><a href="#d4"><b>1/8</b>애월</a><a href="#wx"><b>날씨</b>예약</a>
 </nav>
 
 <script>
@@ -375,6 +400,7 @@ const days=[
  ],
  alt:[['rain','비가 오면','협재 산책을 줄이고 애월의 아르떼뮤지엄(10:00~20:00, 연중무휴, 18,000원, 무료 주차)을 더하세요. 노형수퍼마켙과 함께 실내 두 곳이 돼요.'],['snow','눈이 오면','협재까지 가지 말고 일주서로로 애월과 노형 등 공항 근처에서만 다니세요. 18:00 반납 시간을 꼭 지키세요.']]}
 ];
+window.__days=days;
 const K={base:['일정','#5b6b72'],spot:['구경','#0f7a8a'],food:['식사','#c05a12'],cafe:['카페','#7a4f9a'],exp:['체험','#c42530'],art:['실내·전시','#2f5fb3'],night:['밤','#3d4a7a']};
 const item=r=>{
  if(r[0]==='mv')return `<li class="mv"><span></span><div>${r[1]==='taxi'?taxi:car}<span>${esc(r[2])}</span></div></li>`;
@@ -409,7 +435,7 @@ document.getElementById('days').innerHTML=days.map(d=>`
    <div class="no"><span>${d.no}</span><em>${d.dl}</em><em>${esc(d.area)}</em>${d.date===today?'<em class="today">오늘</em>':''}</div>
    <h2>${esc(d.h)}</h2>
    <p>${esc(d.s)}</p>
-   <div class="chips">${d.chips.map(c=>`<span>${esc(c[0])} <b>${esc(c[1])}</b></span>`).join('')}</div>
+   <div class="chips">${d.chips.map(c=>`<span>${esc(c[0])} <b>${esc(c[1])}</b></span>`).join('')}<button class="tomap" type="button" data-day="${d.id}">지도에서 보기</button></div>
   </div>
   <div class="wxs" id="wx-${d.id}">${wxHTML(d)}</div>
  </div></div>
@@ -451,9 +477,63 @@ fetch('https://api.open-meteo.com/v1/forecast?latitude='+days.map(d=>d.lat).join
 /* nav highlight + today */
 const links=[...document.querySelectorAll('#bar a')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-['d1','d2','d3','d4','wx'].forEach(id=>io.observe(document.getElementById(id)));
+['mapw','d1','d2','d3','d4','wx'].forEach(id=>io.observe(document.getElementById(id)));
 const td=days.find(d=>d.date===today);
 if(td&&!location.hash)setTimeout(()=>document.getElementById(td.id).scrollIntoView(),300);
+}
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js"></script>
+<script>
+{
+/* [lat, lon, approximate?] — 대략 위치는 1 */
+const P={
+'제주국제공항':[33.5071,126.4916],'쏘카터미널 제주공항':[33.5052,126.4952,1],'에벤에셀 제주 함덕호텔':[33.5428,126.6683,1],'서우봉':[33.5458,126.6776],
+'백록집 함덕':[33.5417,126.6725,1],'호랑이 바앤펍 함덕':[33.5412,126.6702,1],
+'위미동백나무군락':[33.2849,126.6538,1],'휴애리 자연생활공원':[33.3085,126.6345],'쇠소깍':[33.2526,126.6235],'네거리식당 서귀포':[33.2485,126.5593],'이중섭미술관':[33.2459,126.5649],'서귀포매일올레시장':[33.2502,126.5636],'숙성도 함덕점':[33.5420,126.6712,1],'언더라운지 함덕점':[33.5422,126.6730,1],
+'성산일출봉':[33.4589,126.9408],'빛의 벙커':[33.4398,126.8991],'해녀의부엌 종달점':[33.4890,126.8846,1],'제주이야기 행원점':[33.5535,126.8171],'월정리해변 카페':[33.5562,126.7958,1],'동문재래시장 야시장':[33.5122,126.5276],'제주별빛누리공원':[33.4445,126.5488],
+'협재해수욕장':[33.3951,126.2403],'한림칼국수 본점':[33.4110,126.2640,1],'해지개 애월':[33.4634,126.3102],'노형수퍼마켙':[33.4668,126.4573,1],'이호테우해변':[33.4963,126.4554],'고집돌우럭 공항점':[33.5050,126.4985,1]
+};
+const D=window.__days||[];
+const mapEl=document.getElementById('map');
+if(!window.L||!D.length){mapEl.innerHTML='<p style="padding:20px;color:#13232a">지도를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p>';}
+else{
+ if(L.GestureHandling)L.Map.addInitHook('addHandler','gestureHandling',L.GestureHandling);
+ const map=L.map(mapEl,{gestureHandling:true,gestureHandlingOptions:{text:{touch:'두 손가락으로 지도를 움직이세요',scroll:'Ctrl을 누른 채 스크롤하면 확대돼요',scrollMac:'⌘를 누른 채 스크롤하면 확대돼요'}},zoomSnap:.5});
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const nm=q=>'https://map.naver.com/p/search/'+encodeURIComponent(q);
+ const layers={},all=[];
+ D.forEach(d=>{
+  const g=L.layerGroup(),pts=[],seen=new Set();let n=0;
+  const rows=[...d.day,...d.night];if(!rows.some(r=>r[3]==='에벤에셀 제주 함덕호텔'))rows.unshift(['출발','에벤에셀 제주 함덕호텔 (숙소)','base','에벤에셀 제주 함덕호텔']);
+  rows.forEach(r=>{
+   if(r[0]==='mv')return;const q=r[3],p=P[q];if(!p||seen.has(q))return;seen.add(q);
+   const hotel=q==='에벤에셀 제주 함덕호텔';
+   const lab=hotel?'숙':String(++n);
+   const ic=L.divIcon({className:'',html:`<div class="pin ${p[2]?'ap':''} ${hotel?'hotel':''}" style="--c:${d.c}">${lab}</div>`,iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-14]});
+   L.marker([p[0],p[1]],{icon:ic,title:r[1]}).bindPopup(`<b>${esc(d.dl)} ${hotel?'':lab+'. '}${esc(r[1])}</b>${esc(r[0])}${p[2]?' · 대략 위치':''}<br><a class="map" href="${nm(q)}" target="_blank" rel="noopener">네이버 지도에서 열기</a>`).addTo(g);
+   pts.push([p[0],p[1]]);
+  });
+  if(pts.length>1)L.polyline(pts,{color:d.c,weight:4,opacity:.85,dashArray:'2 8',lineCap:'round'}).addTo(g);
+  layers[d.id]=g;all.push(...pts);
+ });
+ const hotelPt=[P['에벤에셀 제주 함덕호텔'][0],P['에벤에셀 제주 함덕호텔'][1]];
+ let cur='all';
+ const show=id=>{
+  cur=id;
+  Object.entries(layers).forEach(([k,g])=>{(id==='all'||id===k)?g.addTo(map):g.remove()});
+  const pts=id==='all'?all:[...layers[id].getLayers().filter(l=>l.getLatLng).map(l=>l.getLatLng()),hotelPt];
+  map.fitBounds(L.latLngBounds(pts),{padding:[28,28],maxZoom:14});
+  document.querySelectorAll('#mf button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.day===id));
+ };
+ const mf=document.getElementById('mf');
+ mf.innerHTML='<button type="button" class="all" data-day="all" aria-pressed="true">전체</button>'+D.map(d=>`<button type="button" data-day="${d.id}" style="--c:${d.c}"><i></i>${d.dl} ${esc(d.area)}</button>`).join('');
+ mf.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.day)});
+ document.addEventListener('click',e=>{const b=e.target.closest('.tomap');if(!b)return;document.getElementById('mapw').scrollIntoView();setTimeout(()=>show(b.dataset.day),250)});
+ show('all');
+ let rt;const mro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{map.invalidateSize();show(cur)},150)});mro.observe(mapEl);
+}
 }
 </script>
 </body>
